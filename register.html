@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register as a blood donor on BloodConnect. Fill in your details and help save lives.">
+  <title>Register as Donor | BloodConnect</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-icon"><i class="bi bi-droplet-fill"></i></span>
+        BloodConnect
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="register.html">Register Donor</a></li>
+          <li class="nav-item"><a class="nav-link" href="search.html">Search Donor</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact-section">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <section class="page-header">
+    <div class="container text-center">
+      <h1>Register as <span class="text-gradient">Blood Donor</span></h1>
+      <p class="mt-2">Fill in your details below to join our donor network and help save lives.</p>
+    </div>
+  </section>
+
+  <!-- ==================== REGISTRATION FORM ==================== -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+          <!-- Success message (shown via JS after demo submission) -->
+          <div id="success-msg" style="display:none;" class="alert-custom-success mb-4 animate-in">
+            <i class="bi bi-check-circle-fill me-2"></i>Thank you! You have been successfully registered as a blood donor.
+          </div>
+
+          <!-- JavaScript Error Container -->
+          <div id="form-errors" style="display:none;" class="mb-4"></div>
+
+          <!-- Registration Form -->
+          <div class="form-container animate-in">
+            <h4 class="mb-4"><i class="bi bi-person-plus-fill me-2" style="color:var(--primary-light);"></i>Donor Registration Form</h4>
+
+            <!--
+              NOTE: In the HTML-only version, the form uses JavaScript validation.
+              For full backend functionality, use register.php with XAMPP/WAMP.
+            -->
+            <form onsubmit="return handleRegistration(event)" id="registrationForm" novalidate>
+
+              <!-- Full Name -->
+              <div class="mb-3">
+                <label for="name" class="form-label">Full Name <span style="color:var(--primary);">*</span></label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name" required>
+              </div>
+
+              <!-- Age and Gender Row -->
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="age" class="form-label">Age <span style="color:var(--primary);">*</span></label>
+                  <input type="number" class="form-control" id="age" name="age" placeholder="e.g. 25" min="18" max="65" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="gender" class="form-label">Gender <span style="color:var(--primary);">*</span></label>
+                  <select class="form-select" id="gender" name="gender" required>
+                    <option value="">-- Select Gender --</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Blood Group and Phone Row -->
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="blood_group" class="form-label">Blood Group <span style="color:var(--primary);">*</span></label>
+                  <select class="form-select" id="blood_group" name="blood_group" required>
+                    <option value="">-- Select Blood Group --</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="phone" class="form-label">Phone Number <span style="color:var(--primary);">*</span></label>
+                  <input type="tel" class="form-control" id="phone" name="phone" placeholder="10-digit number" required>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="mb-3">
+                <label for="email" class="form-label">Email Address <span style="color:var(--primary);">*</span></label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required>
+              </div>
+
+              <!-- Location -->
+              <div class="mb-4">
+                <label for="location" class="form-label">Location (City / Area) <span style="color:var(--primary);">*</span></label>
+                <input type="text" class="form-control" id="location" name="location" placeholder="e.g. Mumbai, Andheri" required>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-primary-custom w-100" id="submit-btn">
+                <span><i class="bi bi-check-circle-fill me-2"></i>Register as Donor</span>
+              </button>
+
+              <!-- Info note for HTML-only version -->
+              <p class="text-center mt-3" style="color:var(--text-muted);font-size:0.85rem;">
+                <i class="bi bi-info-circle me-1"></i>
+                This is a front-end demo. For database storage, run the PHP version on XAMPP/WAMP.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0; border-top:none;">
+        <p>&copy; 2026 BloodConnect. All rights reserved. | Made with <i class="bi bi-heart-fill" style="color:var(--primary);"></i></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+
+  <!-- HTML-only registration handler (simulates submission) -->
+  <script>
+    /**
+     * Handle registration form in HTML-only mode.
+     * Validates, then shows success message and saves to localStorage.
+     */
+    function handleRegistration(event) {
+      event.preventDefault();
+
+      // Use the existing validation function from script.js
+      if (!validateRegistrationForm()) {
+        return false;
+      }
+
+      // Collect form data
+      var donor = {
+        name:        document.getElementById('name').value.trim(),
+        age:         document.getElementById('age').value.trim(),
+        gender:      document.getElementById('gender').value,
+        blood_group: document.getElementById('blood_group').value,
+        phone:       document.getElementById('phone').value.trim(),
+        email:       document.getElementById('email').value.trim(),
+        location:    document.getElementById('location').value.trim()
+      };
+
+      // Save to localStorage (for HTML-only demo)
+      var donors = JSON.parse(localStorage.getItem('bloodconnect_donors') || '[]');
+      donors.push(donor);
+      localStorage.setItem('bloodconnect_donors', JSON.stringify(donors));
+
+      // Show success message
+      document.getElementById('success-msg').style.display = 'block';
+      document.getElementById('registrationForm').reset();
+
+      // Scroll to success message
+      document.getElementById('success-msg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Auto-hide after 5 seconds
+      setTimeout(function() {
+        var msg = document.getElementById('success-msg');
+        msg.style.transition = 'opacity 0.5s ease';
+        msg.style.opacity = '0';
+        setTimeout(function() { msg.style.display = 'none'; msg.style.opacity = '1'; }, 500);
+      }, 5000);
+
+      return false;
+    }
+  </script>
+</body>
+</html>

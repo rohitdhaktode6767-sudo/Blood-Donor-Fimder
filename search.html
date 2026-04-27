@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search for blood donors by blood group and location on BloodConnect.">
+  <title>Search Donors | BloodConnect</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-icon"><i class="bi bi-droplet-fill"></i></span>
+        BloodConnect
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.html">Register Donor</a></li>
+          <li class="nav-item"><a class="nav-link active" href="search.html">Search Donor</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact-section">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <section class="page-header">
+    <div class="container text-center">
+      <h1>Find a <span class="text-gradient">Blood Donor</span></h1>
+      <p class="mt-2">Search by blood group and location to find donors near you.</p>
+    </div>
+  </section>
+
+  <!-- ==================== SEARCH FORM & RESULTS ==================== -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+          <!-- JavaScript Error Container -->
+          <div id="search-errors" style="display:none;" class="mb-4"></div>
+
+          <!-- Search Form -->
+          <div class="form-container mb-5 animate-in">
+            <h4 class="mb-4"><i class="bi bi-search-heart me-2" style="color:var(--primary-light);"></i>Search Donors</h4>
+
+            <form onsubmit="return handleSearch(event)" id="searchForm">
+              <div class="row">
+                <!-- Blood Group Filter -->
+                <div class="col-md-5 mb-3">
+                  <label for="search_blood" class="form-label">Blood Group</label>
+                  <select class="form-select" id="search_blood" name="blood_group">
+                    <option value="">-- Any Blood Group --</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                </div>
+                <!-- Location Filter -->
+                <div class="col-md-5 mb-3">
+                  <label for="search_location" class="form-label">Location</label>
+                  <input type="text" class="form-control" id="search_location" name="location" placeholder="Enter city or area">
+                </div>
+                <!-- Search Button -->
+                <div class="col-md-2 mb-3 d-flex align-items-end">
+                  <button type="submit" class="btn btn-primary-custom w-100" id="search-btn">
+                    <span><i class="bi bi-search"></i></span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Search Results Container (populated by JavaScript) -->
+          <div id="search-results"></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT MODAL ==================== -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="contactModalLabel">
+            <i class="bi bi-person-lines-fill me-2" style="color:var(--primary-light);"></i>Contact Donor
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="text-center mb-3">
+            <div class="blood-badge mx-auto mb-2" id="modal-donor-blood">A+</div>
+            <h5 id="modal-donor-name" class="mt-2">Donor Name</h5>
+          </div>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex align-items-center gap-3 p-3" style="background:var(--surface);border-radius:var(--radius-sm);">
+              <i class="bi bi-telephone-fill" style="font-size:1.2rem;color:var(--primary-light);"></i>
+              <div>
+                <small style="color:var(--text-muted);">Phone</small><br>
+                <a id="modal-donor-phone" href="#" style="color:var(--text-primary);font-weight:600;">-</a>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 p-3" style="background:var(--surface);border-radius:var(--radius-sm);">
+              <i class="bi bi-envelope-fill" style="font-size:1.2rem;color:var(--primary-light);"></i>
+              <div>
+                <small style="color:var(--text-muted);">Email</small><br>
+                <a id="modal-donor-email" href="#" style="color:var(--text-primary);font-weight:600;">-</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0; border-top:none;">
+        <p>&copy; 2026 BloodConnect. All rights reserved. | Made with <i class="bi bi-heart-fill" style="color:var(--primary);"></i></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+
+  <!-- HTML-only search handler (reads from localStorage + sample data) -->
+  <script>
+    // Sample donor data (same as database.sql) for HTML-only demo
+    var sampleDonors = [
+      { name:'Rahul Sharma',  age:25, gender:'Male',   blood_group:'A+',  phone:'9876543210', email:'rahul@example.com',   location:'Mumbai' },
+      { name:'Priya Patel',   age:30, gender:'Female', blood_group:'B+',  phone:'9876543211', email:'priya@example.com',   location:'Delhi' },
+      { name:'Amit Kumar',    age:28, gender:'Male',   blood_group:'O+',  phone:'9876543212', email:'amit@example.com',    location:'Bangalore' },
+      { name:'Sneha Reddy',   age:22, gender:'Female', blood_group:'AB+', phone:'9876543213', email:'sneha@example.com',   location:'Hyderabad' },
+      { name:'Vikram Singh',  age:35, gender:'Male',   blood_group:'O-',  phone:'9876543214', email:'vikram@example.com',  location:'Chennai' },
+      { name:'Anjali Desai',  age:27, gender:'Female', blood_group:'A-',  phone:'9876543215', email:'anjali@example.com',  location:'Pune' },
+      { name:'Karan Mehta',   age:31, gender:'Male',   blood_group:'B-',  phone:'9876543216', email:'karan@example.com',   location:'Kolkata' },
+      { name:'Deepika Nair',  age:24, gender:'Female', blood_group:'AB-', phone:'9876543217', email:'deepika@example.com', location:'Jaipur' }
+    ];
+
+    /**
+     * Get all donors: sample data + any registered via localStorage
+     */
+    function getAllDonors() {
+      var custom = JSON.parse(localStorage.getItem('bloodconnect_donors') || '[]');
+      return sampleDonors.concat(custom);
+    }
+
+    /**
+     * Handle search form submission
+     */
+    function handleSearch(event) {
+      event.preventDefault();
+
+      var blood    = document.getElementById('search_blood').value;
+      var location = document.getElementById('search_location').value.trim().toLowerCase();
+
+      // Validate — at least one criterion
+      if (blood === '' && location === '') {
+        var errorDiv = document.getElementById('search-errors');
+        errorDiv.innerHTML = '<div class="alert-custom-error">' +
+          '<i class="bi bi-exclamation-triangle-fill me-2"></i>' +
+          'Please select a blood group or enter a location to search.</div>';
+        errorDiv.style.display = 'block';
+        return false;
+      }
+
+      document.getElementById('search-errors').style.display = 'none';
+
+      // Filter donors
+      var all = getAllDonors();
+      var results = all.filter(function(d) {
+        var matchBlood = (blood === '' || d.blood_group === blood);
+        var matchLoc   = (location === '' || d.location.toLowerCase().indexOf(location) !== -1);
+        return matchBlood && matchLoc;
+      });
+
+      // Render results
+      renderResults(results);
+      return false;
+    }
+
+    /**
+     * Render search results into the page
+     */
+    function renderResults(donors) {
+      var container = document.getElementById('search-results');
+      var html = '';
+
+      html += '<div class="mb-4"><h5 class="mb-1">' +
+        '<i class="bi bi-people-fill me-2" style="color:var(--primary-light);"></i>' +
+        'Search Results <span style="color:var(--text-muted);font-size:0.85rem;font-weight:400;">' +
+        '(' + donors.length + ' donor' + (donors.length !== 1 ? 's' : '') + ' found)</span></h5></div>';
+
+      if (donors.length > 0) {
+        html += '<div class="row g-4">';
+        donors.forEach(function(d, i) {
+          html += '<div class="col-md-6 animate-in" style="animation-delay:' + (i * 0.1) + 's;">' +
+            '<div class="donor-card">' +
+              '<div class="d-flex justify-content-between align-items-start mb-3">' +
+                '<div>' +
+                  '<div class="donor-name">' + escapeHtml(d.name) + '</div>' +
+                  '<div class="donor-detail"><i class="bi bi-person-fill"></i>' +
+                    escapeHtml(d.gender) + ', ' + d.age + ' years</div>' +
+                '</div>' +
+                '<div class="blood-badge" style="width:45px;height:45px;font-size:0.8rem;">' +
+                  escapeHtml(d.blood_group) + '</div>' +
+              '</div>' +
+              '<div class="donor-detail"><i class="bi bi-geo-alt-fill"></i>' + escapeHtml(d.location) + '</div>' +
+              '<div class="donor-detail"><i class="bi bi-telephone-fill"></i>' + escapeHtml(d.phone) + '</div>' +
+              '<div class="mt-3 d-flex gap-2">' +
+                '<button class="btn btn-contact" onclick="showContactModal(\'' +
+                  d.name.replace(/'/g, "\\'") + "','" +
+                  d.phone.replace(/'/g, "\\'") + "','" +
+                  d.email.replace(/'/g, "\\'") + "','" +
+                  d.blood_group.replace(/'/g, "\\'") + '\')">' +
+                  '<i class="bi bi-person-lines-fill me-1"></i>Contact Donor</button>' +
+              '</div>' +
+            '</div></div>';
+        });
+        html += '</div>';
+      } else {
+        html += '<div class="no-results animate-in">' +
+          '<i class="bi bi-emoji-frown d-block"></i>' +
+          '<h5 class="mt-3">No Donors Found</h5>' +
+          '<p>Try changing your search criteria or register new donors first.</p>' +
+          '<a href="register.html" class="btn btn-outline-custom mt-3">' +
+          '<i class="bi bi-person-plus-fill me-2"></i>Register a Donor</a></div>';
+      }
+
+      container.innerHTML = html;
+    }
+
+    /**
+     * Escape HTML to prevent XSS
+     */
+    function escapeHtml(text) {
+      var div = document.createElement('div');
+      div.appendChild(document.createTextNode(text));
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
